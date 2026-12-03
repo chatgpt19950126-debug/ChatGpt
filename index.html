@@ -96,9 +96,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
  <div id="hello"><svg width="64" height="64" viewBox="0 0 64 64"><defs><linearGradient id="gr" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#f9ab00"/><stop offset=".35" stop-color="#ea4335"/><stop offset=".7" stop-color="#4285f4"/><stop offset="1" stop-color="#34a853"/></linearGradient></defs><path d="M32 2C34 20 44 30 62 32 44 34 34 44 32 62 30 44 20 34 2 32 20 30 30 20 32 2Z" fill="url(#gr)"/></svg><h1 id="h1">Ready when you are</h1></div>
  <div id="feed"></div>
  <div id="sugg">
-  <button data-q="I'll build a new-release watchlist"><span>🎬</span>I'll build a new-release watchlist</button>
-  <button data-q="Set up a local dev environment"><span>🧩</span>Set up a local dev environment</button>
-  <button data-q="Suggest a cafe to work from today"><span>🏪</span>Suggest a cafe to work from today</button>
+  <button data-q="বাংলাদেশের রাজধানীর নাম কী?"><span>🇧🇩</span>বাংলাদেশের রাজধানীর নাম কী?</button>
+  <button data-q="পৃথিবীর বৃহত্তম মহাসাগর কোনটি?"><span>🌊</span>পৃথিবীর বৃহত্তম মহাসাগর কোনটি?</button>
+  <button data-q="সূর্যের সবচেয়ে কাছের গ্রহ কোনটি?"><span>🪐</span>সূর্যের সবচেয়ে কাছের গ্রহ কোনটি?</button>
  </div>
  <div class="pills"><button class="a" id="pc">Chat</button><button id="pk">Task</button></div>
  <div id="chip" hidden></div>
@@ -179,6 +179,79 @@ const t=k=>T[L][k];
 function applyL(){document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=t(e.dataset.ph));paintStatus()}
 const flip=()=>{L=L==='en'?'bn':'en';applyL()};$('#mlg').onclick=flip;$('#lg').onclick=flip;
 
+/* ---------- General Knowledge Q&A Bank (50 items) ---------- */
+const GK=[
+ {q:'বাংলাদেশের রাজধানীর নাম কী?',a:'ঢাকা।'},
+ {q:'বাংলাদেশের রাষ্ট্রীয় ভাষা কী?',a:'বাংলা।'},
+ {q:'বাংলাদেশের স্বাধীনতা দিবস কবে?',a:'২৬ মার্চ।'},
+ {q:'বাংলাদেশের বিজয় দিবস কবে?',a:'১৬ ডিসেম্বর।'},
+ {q:'বাংলাদেশের জাতীয় ফুলের নাম কী?',a:'শাপলা।'},
+ {q:'বাংলাদেশের জাতীয় ফল কী?',a:'কাঁঠাল।'},
+ {q:'বাংলাদেশের জাতীয় মাছ কী?',a:'ইলিশ।'},
+ {q:'বাংলাদেশের জাতীয় পশু কী?',a:'রয়েল বেঙ্গল টাইগার।'},
+ {q:'বাংলাদেশের জাতীয় পাখি কী?',a:'দোয়েল।'},
+ {q:'বাংলাদেশের জাতীয় কবি কে?',a:'কাজী নজরুল ইসলাম।'},
+ {q:'বাংলাদেশের জাতীয় সংগীতের রচয়িতা কে?',a:'রবীন্দ্রনাথ ঠাকুর।'},
+ {q:'বাংলাদেশের জাতীয় সংগীতের নাম কী?',a:'আমার সোনার বাংলা।'},
+ {q:'বাংলাদেশের মুদ্রার নাম কী?',a:'টাকা।'},
+ {q:'বাংলাদেশের জাতীয় স্মৃতিসৌধ কোথায় অবস্থিত?',a:'সাভার, ঢাকা।'},
+ {q:'বাংলাদেশের বৃহত্তম সমুদ্রসৈকত কোনটি?',a:'কক্সবাজার সমুদ্রসৈকত।'},
+ {q:'বাংলাদেশের বৃহত্তম ম্যানগ্রোভ বন কোনটি?',a:'সুন্দরবন।'},
+ {q:'বাংলাদেশের প্রধান সমুদ্রবন্দর কোনটি?',a:'চট্টগ্রাম সমুদ্রবন্দর।'},
+ {q:'বাংলাদেশের প্রথম রাষ্ট্রপতি কে ছিলেন?',a:'বঙ্গবন্ধু শেখ মুজিবুর রহমান।'},
+ {q:'বাংলাদেশের মুক্তিযুদ্ধ কত সালে সংঘটিত হয়?',a:'১৯৭১ সালে।'},
+ {q:'বাংলাদেশের সংবিধান কবে কার্যকর হয়?',a:'১৬ ডিসেম্বর ১৯৭২।'},
+ {q:'পৃথিবীর বৃহত্তম মহাদেশ কোনটি?',a:'এশিয়া।'},
+ {q:'পৃথিবীর ক্ষুদ্রতম মহাদেশ কোনটি?',a:'অস্ট্রেলিয়া।'},
+ {q:'পৃথিবীর বৃহত্তম মহাসাগর কোনটি?',a:'প্রশান্ত মহাসাগর।'},
+ {q:'পৃথিবীর সর্বোচ্চ পর্বতশৃঙ্গ কোনটি?',a:'মাউন্ট এভারেস্ট।'},
+ {q:'পৃথিবীর বৃহত্তম দেশ কোনটি?',a:'রাশিয়া।'},
+ {q:'পৃথিবীর ক্ষুদ্রতম দেশ কোনটি?',a:'ভ্যাটিকান সিটি।'},
+ {q:'জাতিসংঘ প্রতিষ্ঠিত হয় কত সালে?',a:'১৯৪৫ সালে।'},
+ {q:'জাতিসংঘের সদর দপ্তর কোথায়?',a:'নিউইয়র্ক, যুক্তরাষ্ট্র।'},
+ {q:'জাপানের রাজধানীর নাম কী?',a:'টোকিও।'},
+ {q:'ভারতের রাজধানীর নাম কী?',a:'নয়াদিল্লি।'},
+ {q:'চীনের রাজধানীর নাম কী?',a:'বেইজিং।'},
+ {q:'যুক্তরাষ্ট্রের রাজধানীর নাম কী?',a:'ওয়াশিংটন ডিসি।'},
+ {q:'যুক্তরাজ্যের রাজধানীর নাম কী?',a:'লন্ডন।'},
+ {q:'ফ্রান্সের রাজধানীর নাম কী?',a:'প্যারিস।'},
+ {q:'সৌদি আরবের রাজধানীর নাম কী?',a:'রিয়াদ।'},
+ {q:'সৌরজগতের সবচেয়ে বড় গ্রহ কোনটি?',a:'বৃহস্পতি।'},
+ {q:'সূর্যের সবচেয়ে কাছের গ্রহ কোনটি?',a:'বুধ।'},
+ {q:'পৃথিবীর একমাত্র প্রাকৃতিক উপগ্রহের নাম কী?',a:'চাঁদ।'},
+ {q:'সূর্য একটি কী?',a:'নক্ষত্র।'},
+ {q:'পানির রাসায়নিক সংকেত কী?',a:'H₂O।'},
+ {q:'অক্সিজেনের রাসায়নিক সংকেত কী?',a:'O₂।'},
+ {q:'মানুষের শরীরে কয়টি হাড় থাকে?',a:'সাধারণত ২০৬টি।'},
+ {q:'মানুষের শরীরের সবচেয়ে বড় অঙ্গ কোনটি?',a:'ত্বক।'},
+ {q:'রক্তের লাল রঙের জন্য দায়ী কী?',a:'হিমোগ্লোবিন।'},
+ {q:'উদ্ভিদ নিজের খাদ্য তৈরি করে কোন প্রক্রিয়ায়?',a:'সালোকসংশ্লেষণ।'},
+ {q:'আলোর গতি প্রতি সেকেন্ডে প্রায় কত?',a:'৩ লাখ কিলোমিটার।'},
+ {q:'কম্পিউটারের জনক কাকে বলা হয়?',a:'চার্লস ব্যাবেজ।'},
+ {q:'টেলিফোনের আবিষ্কারক হিসেবে কাকে স্বীকৃতি দেওয়া হয়?',a:'আলেকজান্ডার গ্রাহাম বেল।'},
+ {q:'ইন্টারনেটের পূর্ণরূপ কী?',a:'Internet-এর কোনো সর্বজনস্বীকৃত আনুষ্ঠানিক পূর্ণরূপ নেই।'},
+ {q:'পৃথিবীর বায়ুমণ্ডলে সবচেয়ে বেশি কোন গ্যাস রয়েছে?',a:'নাইট্রোজেন।'}
+];
+const norm=s=>String(s||'').toLowerCase().replace(/[?.!।,;:()'"“”‘’\-–—]/g,'').replace(/\s+/g,' ').trim();
+function findGK(q){
+ const nq=norm(q);if(!nq)return null;
+ let hit=GK.find(x=>norm(x.q)===nq);
+ if(hit)return hit.a;
+ hit=GK.find(x=>norm(x.q).includes(nq)||(nq.length>=4&&nq.includes(norm(x.q))));
+ if(hit)return hit.a;
+ const stop=new Set(['কী','কি','কে','কবে','কোথায়','কোনটি','কোন','কয়টি','কত','হয়','হয়েছে','ছিল','নাম','এর','র','একটি','সবচেয়ে','বৃহত্তম','ক্ষুদ্রতম','প্রধান']);
+ const words=nq.split(' ').filter(w=>w.length>=2&&!stop.has(w));
+ if(!words.length)return null;
+ let best=null,bestScore=0;
+ for(const item of GK){
+  const nItem=norm(item.q);
+  let score=0;
+  for(const w of words)if(nItem.includes(w))score++;
+  if(score>bestScore){bestScore=score;best=item}
+ }
+ return best&&bestScore>=Math.min(2,words.length)?best.a:null;
+}
+
 /* ---------- Screen 1: Gemini ---------- */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 const MODELS={Auto:'gemini-2.5-flash',Fast:'gemini-2.5-flash-lite',Thinking:'gemini-2.5-flash',Pro:'gemini-2.5-pro'};
@@ -204,10 +277,12 @@ async function ask(q){q=q.trim();if((!q&&!img)||busy)return;
  cur.msgs.push({r:'user',t:q||'(image)'});const im=img;img=null;$('#chip').hidden=true;$('#gin').value='';
  const m={r:'model',t:''};cur.msgs.push(m);busy=true;upd();draw();
  const f=$('#feed'),g=[...f.querySelectorAll('.g')].pop();g.textContent='…';ctrl=new AbortController();
+ const gkAns=!im?findGK(q):null;
  const contents=cur.msgs.slice(0,-1).map(x=>({role:x.r,parts:[{text:x.t}]}));if(im)contents[contents.length-1].parts.push({inlineData:im});
  const body={contents};if(task)body.systemInstruction={parts:[{text:'The user is in Task mode: answer with a clear, actionable step-by-step plan or checklist.'}]};
  try{
-  if(!localStorage.g_key){m.t=tiny(q);g.innerHTML=md(m.t)}
+  if(gkAns){m.t=gkAns;g.innerHTML=md(m.t)}
+  else if(!localStorage.g_key){m.t=tiny(q);g.innerHTML=md(m.t)}
   else{const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+MODELS[mdl]+':streamGenerateContent?alt=sse&key='+encodeURIComponent(localStorage.g_key),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:ctrl.signal});
    if(!r.ok)throw new Error('http');const rd=r.body.getReader(),dc=new TextDecoder();let buf='';
    for(;;){const {done,value}=await rd.read();if(done)break;buf+=dc.decode(value,{stream:true});const ls=buf.split('\n');buf=ls.pop();
