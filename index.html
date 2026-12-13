@@ -1,26 +1,22 @@
 <!DOCTYPE html>
-<html lang="bn" translate="no">
+<html lang="en" translate="no">
 <head>
   <meta charset="UTF-8" />
   <meta name="google" content="notranslate" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>YouTube</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: "Noto Sans Bengali", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
     body {
       background-color: #0f0f0f;
       color: #ffffff;
       padding-bottom: 68px;
       user-select: none;
-      -webkit-font-smoothing: antialiased;
     }
 
     /* Top Header */
@@ -148,7 +144,7 @@
       font-weight: 600;
     }
 
-    /* Watch Stage (YouTube-like Top Player) */
+    /* Watch Stage */
     .watch-stage {
       display: none;
       background: #0f0f0f;
@@ -185,7 +181,7 @@
     .watch-title {
       font-size: 16px;
       font-weight: 700;
-      line-height: 1.4;
+      line-height: 1.35;
       color: #ffffff;
     }
     .close-watch-btn {
@@ -297,7 +293,7 @@
     .title {
       font-size: 14px;
       font-weight: 500;
-      line-height: 1.4;
+      line-height: 1.35;
       color: #f1f1f1;
       display: -webkit-box;
       -webkit-line-clamp: 2;
@@ -411,7 +407,7 @@
     .hint {
       font-size: 12px;
       color: #aaa;
-      line-height: 1.5;
+      line-height: 1.45;
     }
   </style>
 </head>
@@ -442,22 +438,22 @@
     </div>
 
     <div class="search-box" id="searchBox">
-      <input type="text" id="searchInput" placeholder="ইউটিউবে সার্চ করুন..." onkeydown="if(event.key==='Enter') executeSearch()" />
-      <button class="search-submit" onclick="executeSearch()">খুঁজুন</button>
+      <input type="text" id="searchInput" placeholder="Search YouTube..." onkeydown="if(event.key==='Enter') executeSearch()" />
+      <button class="search-submit" onclick="executeSearch()">Search</button>
       <button class="icon-btn" onclick="toggleSearch()">✕</button>
     </div>
 
     <div class="chips" id="chipBar">
-      <button class="chip active" onclick="loadCategory('Trending Bangladesh', this)">Home</button>
-      <button class="chip" onclick="loadCategory('Bangla News Live', this)">Subs</button>
-      <button class="chip" onclick="loadCategory('Bangla New Song', this)">Music</button>
-      <button class="chip" onclick="loadCategory('Live News', this)">Live</button>
-      <button class="chip" onclick="loadCategory('Bangla Podcast', this)">Podcasts</button>
+      <button class="chip active" onclick="loadCategory('Cricket Highlights', this, 'medium')">Home</button>
+      <button class="chip" onclick="loadCategory('Tech Review', this, 'medium')">Subs</button>
+      <button class="chip" onclick="loadCategory('Official Music Video', this, 'medium')">Music</button>
+      <button class="chip" onclick="loadCategory('Live News', this, 'any')">Live</button>
+      <button class="chip" onclick="loadCategory('Podcast Full Episode', this, 'long')">Podcasts</button>
       <button class="chip" onclick="showSavedVideos(this)">Saved</button>
     </div>
   </div>
 
-  <!-- YouTube-style Watch Player Stage -->
+  <!-- Watch Player Stage -->
   <div class="watch-stage" id="watchStage">
     <div class="player-iframe-wrap">
       <iframe id="ytPlayer" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
@@ -465,7 +461,7 @@
     <div class="watch-details">
       <div class="watch-title-row">
         <div class="watch-title" id="playingTitle"></div>
-        <button class="close-watch-btn" onclick="closePlayer()">✕ বন্ধ</button>
+        <button class="close-watch-btn" onclick="closePlayer()">✕ Close</button>
       </div>
       <div class="watch-channel-bar">
         <div class="watch-channel-left">
@@ -475,7 +471,7 @@
             <div class="watch-sub-time" id="playingTime"></div>
           </div>
         </div>
-        <button class="sub-pill" id="saveCurrentBtn">সেভ করুন</button>
+        <button class="sub-pill" id="saveCurrentBtn">Save</button>
       </div>
     </div>
   </div>
@@ -493,15 +489,15 @@
         <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
       </svg>
     </button>
-    <button class="nav-item" onclick="loadCategory('YouTube Shorts Bangla', null)">
+    <button class="nav-item" onclick="loadCategory('Trending Shorts', null, 'short')">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <polygon points="5 3 19 12 5 21 5 3"></polygon>
       </svg>
     </button>
-    <button class="nav-item" onclick="openAddModal()" title="লিংক সেভ করুন">
+    <button class="nav-item" onclick="openAddModal()" title="Add Video">
       <div class="add-circle">+</div>
     </button>
-    <button class="nav-item" onclick="openApiModal()" title="API Key সেট করুন">
+    <button class="nav-item" onclick="openApiModal()" title="API Key">
       <div class="profile-circle">S</div>
     </button>
   </div>
@@ -510,14 +506,14 @@
   <div class="modal" id="apiModal">
     <div class="form-box">
       <div style="display:flex; justify-content:space-between; align-items:center;">
-        <h3>YouTube API Key সেটিংস</h3>
+        <h3>YouTube API Key</h3>
         <button class="icon-btn" onclick="closeApiModal()">✕</button>
       </div>
       <p class="hint">
-        আসল ইউটিউব সার্চ রেজাল্ট পেতে Google Cloud Console থেকে নেওয়া আপনার <b>YouTube Data API v3 Key</b> নিচে বসান।
+        Enter your <b>YouTube Data API v3 Key</b> to load real YouTube search results and video durations.
       </p>
       <input type="text" id="apiKeyInput" placeholder="AIzaSy..." />
-      <button class="save-btn" onclick="saveApiKey()">API Key সেভ করুন</button>
+      <button class="save-btn" onclick="saveApiKey()">Save Key</button>
     </div>
   </div>
 
@@ -525,25 +521,38 @@
   <div class="modal" id="addModal">
     <div class="form-box">
       <div style="display:flex; justify-content:space-between; align-items:center;">
-        <h3>পছন্দের ভিডিও সেভ করুন</h3>
+        <h3>Add Video</h3>
         <button class="icon-btn" onclick="closeAddModal()">✕</button>
       </div>
-      <input type="text" id="vidUrl" placeholder="YouTube লিংক বা Video ID দিন" />
-      <input type="text" id="vidTitle" placeholder="ভিডিওর শিরোনাম লিখুন" />
-      <input type="text" id="vidChannel" placeholder="চ্যানেলের নাম" />
-      <button class="save-btn" onclick="addSavedVideo()">সেভ করুন</button>
+      <input type="text" id="vidUrl" placeholder="YouTube URL or Video ID" />
+      <input type="text" id="vidTitle" placeholder="Video Title" />
+      <input type="text" id="vidChannel" placeholder="Channel Name" />
+      <button class="save-btn" onclick="addSavedVideo()">Save</button>
     </div>
   </div>
 
   <script>
     let API_KEY = localStorage.getItem("yt_api_key") || "";
     let savedVideos = JSON.parse(localStorage.getItem("my_yt_saved")) || [];
-    let currentPlayingVideo = null;
 
     function decodeHtmlEntities(str) {
       const txt = document.createElement("textarea");
       txt.innerHTML = str;
       return txt.value;
+    }
+
+    function formatIsoDuration(iso) {
+      if (!iso || iso === "P0D") return "LIVE";
+      const match = iso.match(/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/);
+      if (!match) return "";
+      const h = parseInt(match[1] || "0", 10);
+      const m = parseInt(match[2] || "0", 10);
+      const s = parseInt(match[3] || "0", 10);
+      const ss = String(s).padStart(2, "0");
+      if (h > 0) {
+        return `${h}:${String(m).padStart(2, "0")}:${ss}`;
+      }
+      return `${m}:${ss}`;
     }
 
     function timeAgo(dateStr) {
@@ -560,42 +569,64 @@
       el.style.display = msg ? "block" : "none";
     }
 
-    async function fetchYouTubeVideos(query) {
+    async function fetchYouTubeVideos(query, durationFilter = "medium") {
       const feed = document.getElementById("videoFeed");
       feed.innerHTML = "";
 
       if (!API_KEY) {
-        setStatus(`আসল ইউটিউব সার্চ চালু করতে ডান কোণার <b>S</b> বাটনে চেপে আপনার <b>YouTube API Key</b> বসান।<br><br>আপাতত আপনি চাইলে <b>Saved</b> ট্যাবে নিজের সেভ করা ভিডিও দেখতে পারেন।`);
+        setStatus("Tap the green <b>S</b> button at the bottom right to add your <b>YouTube Data API v3 Key</b>, or open <b>Saved</b> to watch saved videos.");
         return;
       }
 
-      setStatus("ইউটিউব থেকে ভিডিও লোড হচ্ছে...");
+      setStatus("Loading videos...");
 
       try {
-        const url = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=15&q=${encodeURIComponent(query)}&key=${API_KEY}`;
-        const res = await fetch(url);
+        let searchUrl = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=15&q=${encodeURIComponent(query)}&key=${API_KEY}`;
+        if (durationFilter && durationFilter !== "any") {
+          searchUrl += `&videoDuration=${durationFilter}`;
+        }
+
+        const res = await fetch(searchUrl);
         const data = await res.json();
 
         if (data.error) {
-          setStatus("API ত্রুটি: " + data.error.message);
+          setStatus("API Error: " + data.error.message);
           return;
         }
 
         if (!data.items || data.items.length === 0) {
-          setStatus("কোনো ভিডিও পাওয়া যায়নি।");
+          setStatus("No videos found.");
           return;
         }
 
+        const videoIds = data.items.map(item => item.id.videoId).filter(Boolean).join(",");
+        let durationMap = {};
+
+        if (videoIds) {
+          const detailsUrl = `https://www.googleapis.com/youtube/v3/videos?part=contentDetails&id=${videoIds}&key=${API_KEY}`;
+          const detailsRes = await fetch(detailsUrl);
+          const detailsData = await detailsRes.json();
+          if (detailsData.items) {
+            detailsData.items.forEach(d => {
+              durationMap[d.id] = formatIsoDuration(d.contentDetails.duration);
+            });
+          }
+        }
+
         setStatus("");
-        renderVideos(data.items.map(item => ({
-          id: item.id.videoId,
-          title: decodeHtmlEntities(item.snippet.title),
-          channel: decodeHtmlEntities(item.snippet.channelTitle),
-          thumb: item.snippet.thumbnails.high ? item.snippet.thumbnails.high.url : item.snippet.thumbnails.medium.url,
-          time: timeAgo(item.snippet.publishedAt)
-        })));
+        renderVideos(data.items.map(item => {
+          const vid = item.id.videoId;
+          return {
+            id: vid,
+            title: decodeHtmlEntities(item.snippet.title),
+            channel: decodeHtmlEntities(item.snippet.channelTitle),
+            thumb: item.snippet.thumbnails.high ? item.snippet.thumbnails.high.url : item.snippet.thumbnails.medium.url,
+            time: timeAgo(item.snippet.publishedAt),
+            duration: durationMap[vid] || ""
+          };
+        }));
       } catch (err) {
-        setStatus("ইন্টারনেট সংযোগ বা API কল ব্যর্থ হয়েছে।");
+        setStatus("Failed to load videos. Check internet connection or API key.");
       }
     }
 
@@ -609,9 +640,10 @@
 
         const thumbWrap = document.createElement("div");
         thumbWrap.className = "thumb-wrap";
+        const durBadge = v.duration ? `<span class="duration">${v.duration}</span>` : "";
         thumbWrap.innerHTML = `
           <img src="${v.thumb || `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`}" alt="thumbnail" />
-          <span class="duration">HD</span>
+          ${durBadge}
         `;
         thumbWrap.onclick = () => playVideo(v);
 
@@ -651,12 +683,12 @@
       });
     }
 
-    function loadCategory(query, btn) {
+    function loadCategory(query, btn, duration = "medium") {
       if (btn) {
         document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
         btn.classList.add("active");
       }
-      fetchYouTubeVideos(query);
+      fetchYouTubeVideos(query, duration);
     }
 
     function showSavedVideos(btn) {
@@ -664,7 +696,7 @@
       if (btn) btn.classList.add("active");
       if (savedVideos.length === 0) {
         document.getElementById("videoFeed").innerHTML = "";
-        setStatus("এখনো কোনো ভিডিও সেভ করা হয়নি। নিচের + বাটনে চেপে বা যেকোনো ভিডিওর ⋮ মেনু থেকে সেভ করুন।");
+        setStatus("No saved videos yet. Tap + to add a video.");
       } else {
         setStatus("");
         renderVideos(savedVideos, true);
@@ -674,7 +706,7 @@
     function resetHome() {
       closePlayer();
       const firstChip = document.querySelectorAll(".chip")[0];
-      loadCategory("Trending Bangladesh", firstChip);
+      loadCategory("Cricket Highlights", firstChip, "medium");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -690,11 +722,10 @@
       const q = document.getElementById("searchInput").value.trim();
       if (!q) return;
       document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
-      fetchYouTubeVideos(q);
+      fetchYouTubeVideos(q, "any");
     }
 
     function playVideo(v) {
-      currentPlayingVideo = v;
       document.getElementById("ytPlayer").src = `https://www.youtube.com/embed/${v.id}?autoplay=1&rel=0`;
       document.getElementById("playingTitle").textContent = v.title;
       document.getElementById("playingChannel").textContent = v.channel;
@@ -708,7 +739,6 @@
     }
 
     function closePlayer() {
-      currentPlayingVideo = null;
       document.getElementById("ytPlayer").src = "";
       document.getElementById("watchStage").classList.remove("active");
     }
@@ -730,16 +760,17 @@
     }
 
     function quickSave(v) {
-      if (confirm("ভিডিওটি Saved তালিকায় রাখতে চান?")) {
+      if (confirm("Save this video to Saved?")) {
         savedVideos.unshift({
           id: v.id,
           title: v.title,
           channel: v.channel,
           thumb: v.thumb || `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`,
-          time: "Saved"
+          time: "Saved",
+          duration: v.duration || ""
         });
         localStorage.setItem("my_yt_saved", JSON.stringify(savedVideos));
-        alert("সেভ হয়েছে!");
+        alert("Saved!");
       }
     }
 
@@ -770,7 +801,7 @@
     function addSavedVideo() {
       const id = extractVideoId(document.getElementById("vidUrl").value);
       if (!id) {
-        alert("সঠিক ইউটিউব লিংক বা Video ID দিন।");
+        alert("Enter a valid YouTube URL or 11-character Video ID.");
         return;
       }
       const title = document.getElementById("vidTitle").value.trim() || "Saved Video";
@@ -780,7 +811,8 @@
         title,
         channel,
         thumb: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
-        time: "Saved"
+        time: "Saved",
+        duration: ""
       });
       localStorage.setItem("my_yt_saved", JSON.stringify(savedVideos));
       closeAddModal();
@@ -788,14 +820,14 @@
     }
 
     function deleteSaved(idx) {
-      if (confirm("Saved তালিকা থেকে মুছে ফেলতে চান?")) {
+      if (confirm("Remove from Saved?")) {
         savedVideos.splice(idx, 1);
         localStorage.setItem("my_yt_saved", JSON.stringify(savedVideos));
         showSavedVideos(document.querySelectorAll(".chip")[5]);
       }
     }
 
-    fetchYouTubeVideos("Trending Bangladesh");
+    fetchYouTubeVideos("Cricket Highlights", "medium");
   </script>
 </body>
 </html>
