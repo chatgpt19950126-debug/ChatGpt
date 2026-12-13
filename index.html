@@ -1,21 +1,26 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="bn" translate="no">
 <head>
   <meta charset="UTF-8" />
+  <meta name="google" content="notranslate" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>YouTube Clone App</title>
+  <title>YouTube</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: "Noto Sans Bengali", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
     body {
       background-color: #0f0f0f;
       color: #ffffff;
-      padding-bottom: 65px;
+      padding-bottom: 68px;
       user-select: none;
+      -webkit-font-smoothing: antialiased;
     }
 
     /* Top Header */
@@ -24,6 +29,7 @@
       top: 0;
       z-index: 100;
       background: #0f0f0f;
+      border-bottom: 1px solid #1f1f1f;
     }
     .header {
       display: flex;
@@ -37,7 +43,7 @@
       gap: 6px;
       font-size: 20px;
       font-weight: 700;
-      letter-spacing: -0.5px;
+      letter-spacing: -0.4px;
       cursor: pointer;
     }
     .logo-icon {
@@ -69,6 +75,7 @@
       position: relative;
       display: flex;
       align-items: center;
+      font-size: 16px;
     }
     .badge {
       position: absolute;
@@ -141,12 +148,96 @@
       font-weight: 600;
     }
 
-    /* Status / Loader */
+    /* Watch Stage (YouTube-like Top Player) */
+    .watch-stage {
+      display: none;
+      background: #0f0f0f;
+      border-bottom: 8px solid #1c1c1c;
+      margin-bottom: 14px;
+    }
+    .watch-stage.active {
+      display: block;
+    }
+    .player-iframe-wrap {
+      position: sticky;
+      top: 52px;
+      z-index: 90;
+      width: 100%;
+      padding-bottom: 56.25%;
+      background: #000;
+    }
+    .player-iframe-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    .watch-details {
+      padding: 12px 14px 14px;
+    }
+    .watch-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .watch-title {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: #ffffff;
+    }
+    .close-watch-btn {
+      background: #272727;
+      color: #fff;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 14px;
+      font-size: 12px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .watch-channel-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid #222;
+    }
+    .watch-channel-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .watch-channel-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: #f1f1f1;
+    }
+    .watch-sub-time {
+      font-size: 12px;
+      color: #aaaaaa;
+    }
+    .sub-pill {
+      background: #f1f1f1;
+      color: #0f0f0f;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 18px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Status */
     .status-msg {
       text-align: center;
       padding: 24px 16px;
       color: #aaa;
       font-size: 14px;
+      line-height: 1.5;
     }
 
     /* Video Feed */
@@ -174,9 +265,9 @@
       position: absolute;
       bottom: 8px;
       right: 8px;
-      background: rgba(0, 0, 0, 0.82);
+      background: rgba(0, 0, 0, 0.85);
       color: #fff;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 600;
       padding: 2px 6px;
       border-radius: 4px;
@@ -184,7 +275,7 @@
     .video-info {
       display: flex;
       gap: 12px;
-      padding: 12px 12px 4px;
+      padding: 10px 12px 4px;
       align-items: flex-start;
     }
     .avatar {
@@ -206,7 +297,7 @@
     .title {
       font-size: 14px;
       font-weight: 500;
-      line-height: 1.35;
+      line-height: 1.4;
       color: #f1f1f1;
       display: -webkit-box;
       -webkit-line-clamp: 2;
@@ -216,7 +307,7 @@
     .sub-meta {
       font-size: 12px;
       color: #aaaaaa;
-      margin-top: 4px;
+      margin-top: 3px;
     }
     .more-dots {
       color: #fff;
@@ -280,7 +371,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.94);
+      background: rgba(0, 0, 0, 0.9);
       z-index: 200;
       flex-direction: column;
       justify-content: center;
@@ -288,34 +379,6 @@
     }
     .modal.open {
       display: flex;
-    }
-    .player-container {
-      width: 100%;
-      max-width: 720px;
-      margin: 0 auto;
-    }
-    .player-iframe-wrap {
-      position: relative;
-      width: 100%;
-      padding-bottom: 56.25%;
-      background: #000;
-    }
-    .player-iframe-wrap iframe {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border: none;
-    }
-    .close-btn {
-      align-self: flex-end;
-      background: #272727;
-      color: #fff;
-      border: none;
-      padding: 8px 14px;
-      border-radius: 20px;
-      margin-bottom: 12px;
-      cursor: pointer;
     }
     .form-box {
       background: #1e1e1e;
@@ -348,7 +411,7 @@
     .hint {
       font-size: 12px;
       color: #aaa;
-      line-height: 1.4;
+      line-height: 1.5;
     }
   </style>
 </head>
@@ -394,6 +457,29 @@
     </div>
   </div>
 
+  <!-- YouTube-style Watch Player Stage -->
+  <div class="watch-stage" id="watchStage">
+    <div class="player-iframe-wrap">
+      <iframe id="ytPlayer" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+    </div>
+    <div class="watch-details">
+      <div class="watch-title-row">
+        <div class="watch-title" id="playingTitle"></div>
+        <button class="close-watch-btn" onclick="closePlayer()">✕ বন্ধ</button>
+      </div>
+      <div class="watch-channel-bar">
+        <div class="watch-channel-left">
+          <div class="avatar" id="playingAvatar">Y</div>
+          <div>
+            <div class="watch-channel-name" id="playingChannel"></div>
+            <div class="watch-sub-time" id="playingTime"></div>
+          </div>
+        </div>
+        <button class="sub-pill" id="saveCurrentBtn">সেভ করুন</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Status Message -->
   <div class="status-msg" id="statusMsg"></div>
 
@@ -420,20 +506,6 @@
     </button>
   </div>
 
-  <!-- Video Player Modal -->
-  <div class="modal" id="playerModal">
-    <div class="player-container">
-      <button class="close-btn" onclick="closePlayer()">✕ বন্ধ করুন</button>
-      <div class="player-iframe-wrap">
-        <iframe id="ytPlayer" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
-      </div>
-      <div style="padding-top: 12px;">
-        <div id="playingTitle" style="font-size: 16px; font-weight: 600;"></div>
-        <div id="playingMeta" style="font-size: 13px; color: #aaa; margin-top: 4px;"></div>
-      </div>
-    </div>
-  </div>
-
   <!-- API Key Setup Modal -->
   <div class="modal" id="apiModal">
     <div class="form-box">
@@ -442,7 +514,7 @@
         <button class="icon-btn" onclick="closeApiModal()">✕</button>
       </div>
       <p class="hint">
-        আসল ইউটিউব সার্চ রেজাল্ট পেতে Google Cloud Console থেকে বিনামূল্যে নেওয়া আপনার <b>YouTube Data API v3 Key</b> নিচে বসান। এটি আপনার ডিভাইসেই সেভ থাকবে।
+        আসল ইউটিউব সার্চ রেজাল্ট পেতে Google Cloud Console থেকে নেওয়া আপনার <b>YouTube Data API v3 Key</b> নিচে বসান।
       </p>
       <input type="text" id="apiKeyInput" placeholder="AIzaSy..." />
       <button class="save-btn" onclick="saveApiKey()">API Key সেভ করুন</button>
@@ -466,6 +538,13 @@
   <script>
     let API_KEY = localStorage.getItem("yt_api_key") || "";
     let savedVideos = JSON.parse(localStorage.getItem("my_yt_saved")) || [];
+    let currentPlayingVideo = null;
+
+    function decodeHtmlEntities(str) {
+      const txt = document.createElement("textarea");
+      txt.innerHTML = str;
+      return txt.value;
+    }
 
     function timeAgo(dateStr) {
       const diff = (new Date() - new Date(dateStr)) / 1000;
@@ -510,8 +589,8 @@
         setStatus("");
         renderVideos(data.items.map(item => ({
           id: item.id.videoId,
-          title: item.snippet.title,
-          channel: item.snippet.channelTitle,
+          title: decodeHtmlEntities(item.snippet.title),
+          channel: decodeHtmlEntities(item.snippet.channelTitle),
           thumb: item.snippet.thumbnails.high ? item.snippet.thumbnails.high.url : item.snippet.thumbnails.medium.url,
           time: timeAgo(item.snippet.publishedAt)
         })));
@@ -525,25 +604,49 @@
       feed.innerHTML = "";
 
       list.forEach((v, idx) => {
-        const safeTitle = v.title.replace(/"/g, "&quot;").replace(/'/g, "&#39;");
-        const safeChannel = v.channel.replace(/"/g, "&quot;").replace(/'/g, "&#39;");
-
         const card = document.createElement("div");
         card.className = "video-card";
-        card.innerHTML = `
-          <div class="thumb-wrap" onclick="playVideo('${v.id}', '${safeTitle}', '${safeChannel}')">
-            <img src="${v.thumb || `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`}" alt="thumbnail" />
-            <span class="duration">HD</span>
-          </div>
-          <div class="video-info">
-            <div class="avatar">${v.channel.charAt(0).toUpperCase()}</div>
-            <div class="meta" onclick="playVideo('${v.id}', '${safeTitle}', '${safeChannel}')">
-              <div class="title">${v.title}</div>
-              <div class="sub-meta">${v.channel} • ${v.time}</div>
-            </div>
-            <button class="more-dots" onclick="${isSavedTab ? `deleteSaved(${idx})` : `quickSave('${v.id}', '${safeTitle}', '${safeChannel}')`}" title="${isSavedTab ? 'মুছুন' : 'সেভ করুন'}">⋮</button>
-          </div>
+
+        const thumbWrap = document.createElement("div");
+        thumbWrap.className = "thumb-wrap";
+        thumbWrap.innerHTML = `
+          <img src="${v.thumb || `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`}" alt="thumbnail" />
+          <span class="duration">HD</span>
         `;
+        thumbWrap.onclick = () => playVideo(v);
+
+        const info = document.createElement("div");
+        info.className = "video-info";
+
+        const avatar = document.createElement("div");
+        avatar.className = "avatar";
+        avatar.textContent = v.channel.charAt(0).toUpperCase();
+
+        const meta = document.createElement("div");
+        meta.className = "meta";
+        meta.innerHTML = `
+          <div class="title"></div>
+          <div class="sub-meta"></div>
+        `;
+        meta.querySelector(".title").textContent = v.title;
+        meta.querySelector(".sub-meta").textContent = `${v.channel} • ${v.time}`;
+        meta.onclick = () => playVideo(v);
+
+        const dotsBtn = document.createElement("button");
+        dotsBtn.className = "more-dots";
+        dotsBtn.textContent = "⋮";
+        dotsBtn.onclick = (e) => {
+          e.stopPropagation();
+          if (isSavedTab) deleteSaved(idx);
+          else quickSave(v);
+        };
+
+        info.appendChild(avatar);
+        info.appendChild(meta);
+        info.appendChild(dotsBtn);
+
+        card.appendChild(thumbWrap);
+        card.appendChild(info);
         feed.appendChild(card);
       });
     }
@@ -569,6 +672,7 @@
     }
 
     function resetHome() {
+      closePlayer();
       const firstChip = document.querySelectorAll(".chip")[0];
       loadCategory("Trending Bangladesh", firstChip);
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -589,16 +693,24 @@
       fetchYouTubeVideos(q);
     }
 
-    function playVideo(id, title, channel) {
-      document.getElementById("ytPlayer").src = `https://www.youtube.com/embed/${id}?autoplay=1&rel=0`;
-      document.getElementById("playingTitle").innerHTML = title;
-      document.getElementById("playingMeta").innerHTML = channel;
-      document.getElementById("playerModal").classList.add("open");
+    function playVideo(v) {
+      currentPlayingVideo = v;
+      document.getElementById("ytPlayer").src = `https://www.youtube.com/embed/${v.id}?autoplay=1&rel=0`;
+      document.getElementById("playingTitle").textContent = v.title;
+      document.getElementById("playingChannel").textContent = v.channel;
+      document.getElementById("playingTime").textContent = v.time || "";
+      document.getElementById("playingAvatar").textContent = v.channel.charAt(0).toUpperCase();
+      document.getElementById("saveCurrentBtn").onclick = () => quickSave(v);
+
+      const stage = document.getElementById("watchStage");
+      stage.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function closePlayer() {
+      currentPlayingVideo = null;
       document.getElementById("ytPlayer").src = "";
-      document.getElementById("playerModal").classList.remove("open");
+      document.getElementById("watchStage").classList.remove("active");
     }
 
     function openApiModal() {
@@ -617,9 +729,15 @@
       resetHome();
     }
 
-    function quickSave(id, title, channel) {
+    function quickSave(v) {
       if (confirm("ভিডিওটি Saved তালিকায় রাখতে চান?")) {
-        savedVideos.unshift({ id, title, channel, time: "Saved" });
+        savedVideos.unshift({
+          id: v.id,
+          title: v.title,
+          channel: v.channel,
+          thumb: v.thumb || `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`,
+          time: "Saved"
+        });
         localStorage.setItem("my_yt_saved", JSON.stringify(savedVideos));
         alert("সেভ হয়েছে!");
       }
@@ -657,7 +775,13 @@
       }
       const title = document.getElementById("vidTitle").value.trim() || "Saved Video";
       const channel = document.getElementById("vidChannel").value.trim() || "YouTube";
-      savedVideos.unshift({ id, title, channel, time: "Saved" });
+      savedVideos.unshift({
+        id,
+        title,
+        channel,
+        thumb: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
+        time: "Saved"
+      });
       localStorage.setItem("my_yt_saved", JSON.stringify(savedVideos));
       closeAddModal();
       showSavedVideos(document.querySelectorAll(".chip")[5]);
@@ -671,7 +795,6 @@
       }
     }
 
-    // Initial Load
     fetchYouTubeVideos("Trending Bangladesh");
   </script>
 </body>
