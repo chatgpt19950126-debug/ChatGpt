@@ -58,6 +58,19 @@
       border-color: transparent transparent transparent #fff;
       margin-left: 2px;
     }
+    .account-pill {
+      background: #272727;
+      color: #fff;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 18px;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
     .header-actions {
       display: flex;
       align-items: center;
@@ -227,6 +240,174 @@
       cursor: pointer;
     }
 
+    /* Profile / You Page */
+    .profile-page {
+      display: none;
+      padding: 14px 0 20px;
+    }
+    .profile-page.active {
+      display: block;
+    }
+    .profile-user-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 6px 14px 16px;
+    }
+    .big-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: #2c5e2e;
+      color: #fff;
+      font-size: 30px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .profile-name {
+      font-size: 22px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .profile-handle {
+      font-size: 13px;
+      color: #aaa;
+      margin-top: 2px;
+    }
+    .action-pills {
+      display: flex;
+      gap: 10px;
+      padding: 0 14px 18px;
+    }
+    .pill-btn {
+      flex: 1;
+      background: #272727;
+      color: #f1f1f1;
+      border: none;
+      padding: 9px 12px;
+      border-radius: 18px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 14px;
+    }
+    .section-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .see-all-btn {
+      background: #272727;
+      color: #fff;
+      border: none;
+      padding: 5px 12px;
+      border-radius: 14px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .history-row {
+      display: flex;
+      gap: 10px;
+      padding: 6px 14px 18px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .history-row::-webkit-scrollbar {
+      display: none;
+    }
+    .history-card {
+      width: 156px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .history-thumb {
+      position: relative;
+      width: 156px;
+      aspect-ratio: 16 / 9;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #1c1c1c;
+    }
+    .history-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .history-dur {
+      position: absolute;
+      bottom: 4px;
+      right: 4px;
+      background: rgba(0, 0, 0, 0.85);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    .history-title {
+      font-size: 12px;
+      font-weight: 500;
+      color: #f1f1f1;
+      margin-top: 6px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .history-sub {
+      font-size: 11px;
+      color: #aaa;
+      margin-top: 2px;
+    }
+    .library-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 4px 14px;
+    }
+    .library-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 0;
+      cursor: pointer;
+    }
+    .library-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .library-icon-box {
+      width: 54px;
+      height: 36px;
+      border-radius: 6px;
+      background: #f1f1f1;
+      color: #0f0f0f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: bold;
+    }
+    .library-label {
+      font-size: 15px;
+      font-weight: 500;
+      color: #fff;
+    }
+    .library-sub {
+      font-size: 12px;
+      color: #aaa;
+      margin-top: 2px;
+    }
+
     /* Status */
     .status-msg {
       text-align: center;
@@ -353,7 +534,7 @@
       width: 26px;
       height: 26px;
       border-radius: 50%;
-      background: #4caf50;
+      background: #2c5e2e;
       color: #fff;
       font-size: 13px;
       font-weight: bold;
@@ -415,13 +596,13 @@
 
   <!-- Top Bar -->
   <div class="top-bar">
-    <div class="header">
+    <div class="header" id="mainHeader">
       <div class="logo" onclick="resetHome()">
         <div class="logo-icon"></div>
         <span>YouTube</span>
       </div>
       <div class="header-actions">
-        <button class="icon-btn" onclick="openApiModal()" title="API Settings">
+        <button class="icon-btn" onclick="openApiModal()" title="Notifications">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
             <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
@@ -432,6 +613,34 @@
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="11" cy="11" r="8"></circle>
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="header" id="profileHeader" style="display:none;">
+      <button class="account-pill" onclick="openAccountModal()">
+        <span>Accounts</span>
+        <span>⌄</span>
+      </button>
+      <div class="header-actions">
+        <button class="icon-btn" onclick="openApiModal()" title="Notifications">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span class="badge">9+</span>
+        </button>
+        <button class="icon-btn" onclick="openProfileSearch()" title="Search">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+        <button class="icon-btn" onclick="openApiModal()" title="Settings">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
           </svg>
         </button>
       </div>
@@ -476,6 +685,66 @@
     </div>
   </div>
 
+  <!-- Profile / You Page (Opens on S icon) -->
+  <div class="profile-page" id="profilePage">
+    <div class="profile-user-row">
+      <div class="big-avatar" id="bigAvatar">S</div>
+      <div>
+        <div class="profile-name" id="profileDisplayName">Sumon Mondal</div>
+        <div class="profile-handle">@sumonmondal • Personal App</div>
+      </div>
+    </div>
+
+    <div class="action-pills">
+      <button class="pill-btn" onclick="openAccountModal()">Create a channel</button>
+      <button class="pill-btn" onclick="openPremiumModal()">Get Premium</button>
+    </div>
+
+    <div class="section-head">
+      <div class="section-title">History</div>
+      <button class="see-all-btn" onclick="clearHistory()">Clear</button>
+    </div>
+    <div class="history-row" id="historyRow"></div>
+
+    <div class="section-head">
+      <div class="section-title">Library</div>
+    </div>
+    <div class="library-list">
+      <div class="library-item" onclick="openSavedFromProfile()">
+        <div class="library-left">
+          <div class="library-icon-box">🕒</div>
+          <div>
+            <div class="library-label">Watch later</div>
+            <div class="library-sub" id="savedCountLabel">Saved videos</div>
+          </div>
+        </div>
+        <span style="color:#aaa;">•••</span>
+      </div>
+
+      <div class="library-item" onclick="openAddModal()">
+        <div class="library-left">
+          <div class="library-icon-box">👍</div>
+          <div>
+            <div class="library-label">Liked videos</div>
+            <div class="library-sub">Quick add video link</div>
+          </div>
+        </div>
+        <span style="color:#aaa;">•••</span>
+      </div>
+
+      <div class="library-item" onclick="openPremiumModal()">
+        <div class="library-left">
+          <div class="library-icon-box">⬇</div>
+          <div>
+            <div class="library-label">Downloads</div>
+            <div class="library-sub">API & Premium settings</div>
+          </div>
+        </div>
+        <span style="color:#aaa;">•••</span>
+      </div>
+    </div>
+  </div>
+
   <!-- Status Message -->
   <div class="status-msg" id="statusMsg"></div>
 
@@ -484,12 +753,12 @@
 
   <!-- Bottom Navigation -->
   <div class="bottom-nav">
-    <button class="nav-item" onclick="resetHome()">
+    <button class="nav-item" onclick="resetHome()" title="Home">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
         <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
       </svg>
     </button>
-    <button class="nav-item" onclick="loadCategory('Trending Shorts', null, 'short')">
+    <button class="nav-item" onclick="openShortsCategory()" title="Shorts">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <polygon points="5 3 19 12 5 21 5 3"></polygon>
       </svg>
@@ -497,23 +766,35 @@
     <button class="nav-item" onclick="openAddModal()" title="Add Video">
       <div class="add-circle">+</div>
     </button>
-    <button class="nav-item" onclick="openApiModal()" title="API Key">
-      <div class="profile-circle">S</div>
+    <button class="nav-item" onclick="openProfilePage()" title="Profile">
+      <div class="profile-circle" id="bottomAvatar">S</div>
     </button>
   </div>
 
-  <!-- API Key Setup Modal -->
-  <div class="modal" id="apiModal">
+  <!-- Get Premium Modal -->
+  <div class="modal" id="premiumModal">
     <div class="form-box">
       <div style="display:flex; justify-content:space-between; align-items:center;">
-        <h3>YouTube API Key</h3>
-        <button class="icon-btn" onclick="closeApiModal()">✕</button>
+        <h3>▶ YouTube Premium</h3>
+        <button class="icon-btn" onclick="closePremiumModal()">✕</button>
       </div>
       <p class="hint">
-        Enter your <b>YouTube Data API v3 Key</b> to load real YouTube search results and video durations.
+        Unlock full YouTube search, live categories, and video duration info with your <b>YouTube Data API v3 Key</b>.
       </p>
-      <input type="text" id="apiKeyInput" placeholder="AIzaSy..." />
-      <button class="save-btn" onclick="saveApiKey()">Save Key</button>
+      <input type="text" id="apiKeyInput" placeholder="Enter YouTube API Key (AIzaSy...)" />
+      <button class="save-btn" onclick="saveApiKey()">Activate / Save API Key</button>
+    </div>
+  </div>
+
+  <!-- Account Name Modal -->
+  <div class="modal" id="accountModal">
+    <div class="form-box">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3>Account Name</h3>
+        <button class="icon-btn" onclick="closeAccountModal()">✕</button>
+      </div>
+      <input type="text" id="accountNameInput" placeholder="Your Name" />
+      <button class="save-btn" onclick="saveAccountName()">Save Name</button>
     </div>
   </div>
 
@@ -534,6 +815,15 @@
   <script>
     let API_KEY = localStorage.getItem("yt_api_key") || "";
     let savedVideos = JSON.parse(localStorage.getItem("my_yt_saved")) || [];
+    let watchHistory = JSON.parse(localStorage.getItem("my_yt_history")) || [];
+    let accountName = localStorage.getItem("my_yt_account_name") || "Sumon Mondal";
+
+    function applyAccountName() {
+      const initial = (accountName.trim().charAt(0) || "S").toUpperCase();
+      document.getElementById("profileDisplayName").textContent = accountName;
+      document.getElementById("bigAvatar").textContent = initial;
+      document.getElementById("bottomAvatar").textContent = initial;
+    }
 
     function decodeHtmlEntities(str) {
       const txt = document.createElement("textarea");
@@ -549,9 +839,7 @@
       const m = parseInt(match[2] || "0", 10);
       const s = parseInt(match[3] || "0", 10);
       const ss = String(s).padStart(2, "0");
-      if (h > 0) {
-        return `${h}:${String(m).padStart(2, "0")}:${ss}`;
-      }
+      if (h > 0) return `${h}:${String(m).padStart(2, "0")}:${ss}`;
       return `${m}:${ss}`;
     }
 
@@ -569,12 +857,78 @@
       el.style.display = msg ? "block" : "none";
     }
 
+    function showHomeMode() {
+      document.getElementById("profilePage").classList.remove("active");
+      document.getElementById("profileHeader").style.display = "none";
+      document.getElementById("mainHeader").style.display = "flex";
+      document.getElementById("chipBar").style.display = "flex";
+      document.getElementById("videoFeed").style.display = "flex";
+    }
+
+    function openProfilePage() {
+      document.getElementById("mainHeader").style.display = "none";
+      document.getElementById("chipBar").style.display = "none";
+      document.getElementById("videoFeed").style.display = "none";
+      setStatus("");
+      document.getElementById("profileHeader").style.display = "flex";
+      document.getElementById("profilePage").classList.add("active");
+      renderHistory();
+      updateSavedCount();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openProfileSearch() {
+      showHomeMode();
+      toggleSearch();
+    }
+
+    function updateSavedCount() {
+      document.getElementById("savedCountLabel").textContent = `${savedVideos.length} videos`;
+    }
+
+    function addToHistory(v) {
+      watchHistory = [v, ...watchHistory.filter(item => item.id !== v.id)].slice(0, 12);
+      localStorage.setItem("my_yt_history", JSON.stringify(watchHistory));
+    }
+
+    function renderHistory() {
+      const row = document.getElementById("historyRow");
+      row.innerHTML = "";
+      if (watchHistory.length === 0) {
+        row.innerHTML = `<div style="color:#888; font-size:13px; padding:8px 0;">No watch history yet.</div>`;
+        return;
+      }
+      watchHistory.forEach(v => {
+        const card = document.createElement("div");
+        card.className = "history-card";
+        card.innerHTML = `
+          <div class="history-thumb">
+            <img src="${v.thumb || `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`}" alt="history" />
+            ${v.duration ? `<span class="history-dur">${v.duration}</span>` : ""}
+          </div>
+          <div class="history-title"></div>
+          <div class="history-sub"></div>
+        `;
+        card.querySelector(".history-title").textContent = v.title;
+        card.querySelector(".history-sub").textContent = v.channel;
+        card.onclick = () => playVideo(v);
+        row.appendChild(card);
+      });
+    }
+
+    function clearHistory() {
+      watchHistory = [];
+      localStorage.setItem("my_yt_history", JSON.stringify(watchHistory));
+      renderHistory();
+    }
+
     async function fetchYouTubeVideos(query, durationFilter = "medium") {
+      showHomeMode();
       const feed = document.getElementById("videoFeed");
       feed.innerHTML = "";
 
       if (!API_KEY) {
-        setStatus("Tap the green <b>S</b> button at the bottom right to add your <b>YouTube Data API v3 Key</b>, or open <b>Saved</b> to watch saved videos.");
+        setStatus("Tap <b>S</b> at the bottom right to open your profile and set your <b>YouTube API Key</b>, or open <b>Saved</b> to watch saved videos.");
         return;
       }
 
@@ -691,7 +1045,13 @@
       fetchYouTubeVideos(query, duration);
     }
 
+    function openShortsCategory() {
+      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+      fetchYouTubeVideos("Trending Shorts", "short");
+    }
+
     function showSavedVideos(btn) {
+      showHomeMode();
       document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
       if (btn) btn.classList.add("active");
       if (savedVideos.length === 0) {
@@ -703,6 +1063,10 @@
       }
     }
 
+    function openSavedFromProfile() {
+      showSavedVideos(document.querySelectorAll(".chip")[5]);
+    }
+
     function resetHome() {
       closePlayer();
       const firstChip = document.querySelectorAll(".chip")[0];
@@ -711,6 +1075,7 @@
     }
 
     function toggleSearch() {
+      showHomeMode();
       const box = document.getElementById("searchBox");
       box.classList.toggle("active");
       if (box.classList.contains("active")) {
@@ -726,6 +1091,7 @@
     }
 
     function playVideo(v) {
+      addToHistory(v);
       document.getElementById("ytPlayer").src = `https://www.youtube.com/embed/${v.id}?autoplay=1&rel=0`;
       document.getElementById("playingTitle").textContent = v.title;
       document.getElementById("playingChannel").textContent = v.channel;
@@ -743,20 +1109,43 @@
       document.getElementById("watchStage").classList.remove("active");
     }
 
-    function openApiModal() {
+    function openPremiumModal() {
       document.getElementById("apiKeyInput").value = API_KEY;
-      document.getElementById("apiModal").classList.add("open");
+      document.getElementById("premiumModal").classList.add("open");
     }
 
-    function closeApiModal() {
-      document.getElementById("apiModal").classList.remove("open");
+    function closePremiumModal() {
+      document.getElementById("premiumModal").classList.remove("open");
+    }
+
+    function openApiModal() {
+      openPremiumModal();
     }
 
     function saveApiKey() {
       API_KEY = document.getElementById("apiKeyInput").value.trim();
       localStorage.setItem("yt_api_key", API_KEY);
-      closeApiModal();
+      closePremiumModal();
       resetHome();
+    }
+
+    function openAccountModal() {
+      document.getElementById("accountNameInput").value = accountName;
+      document.getElementById("accountModal").classList.add("open");
+    }
+
+    function closeAccountModal() {
+      document.getElementById("accountModal").classList.remove("open");
+    }
+
+    function saveAccountName() {
+      const val = document.getElementById("accountNameInput").value.trim();
+      if (val) {
+        accountName = val;
+        localStorage.setItem("my_yt_account_name", accountName);
+        applyAccountName();
+      }
+      closeAccountModal();
     }
 
     function quickSave(v) {
@@ -770,6 +1159,7 @@
           duration: v.duration || ""
         });
         localStorage.setItem("my_yt_saved", JSON.stringify(savedVideos));
+        updateSavedCount();
         alert("Saved!");
       }
     }
@@ -815,6 +1205,7 @@
         duration: ""
       });
       localStorage.setItem("my_yt_saved", JSON.stringify(savedVideos));
+      updateSavedCount();
       closeAddModal();
       showSavedVideos(document.querySelectorAll(".chip")[5]);
     }
@@ -823,10 +1214,13 @@
       if (confirm("Remove from Saved?")) {
         savedVideos.splice(idx, 1);
         localStorage.setItem("my_yt_saved", JSON.stringify(savedVideos));
+        updateSavedCount();
         showSavedVideos(document.querySelectorAll(".chip")[5]);
       }
     }
 
+    applyAccountName();
+    updateSavedCount();
     fetchYouTubeVideos("Cricket Highlights", "medium");
   </script>
 </body>
